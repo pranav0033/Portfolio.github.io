@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Medicine Reminder System — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g50: #f0faf4;
+  --g100: #d6f5e3;
+  --g200: #a8e6c1;
+  --g300: #6dd4a0;
+  --g400: #2eb87a;
+  --g500: #1a9960;
+  --g600: #137a4c;
+  --g700: #0e5c39;
+  --g800: #083d26;
+  --g900: #042014;
+  --cream: #fafdf7;
+  --white: #ffffff;
+  --text-dark: #0a1f14;
+  --text-mid: #2d5a3d;
+  --text-muted: #6b9e80;
+  --border: #c8ecd8;
+  --shadow: 0 4px 24px rgba(14,92,57,0.08);
+  --shadow-lg: 0 12px 48px rgba(14,92,57,0.14);
+  --radius: 16px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(250,253,247,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem; color: var(--g700); cursor: pointer;
+  text-decoration: none;
+}
+.nav-brand .pill {
+  width: 32px; height: 32px; background: var(--g500);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+.nav-brand .pill svg { width: 16px; height: 16px; fill: white; }
+.nav-links {
+  display: flex; gap: 4px; list-style: none;
+  overflow-x: auto; max-width: 70vw;
+}
+.nav-links li a {
+  padding: 6px 12px; border-radius: 20px; font-size: 0.8rem;
+  font-weight: 500; color: var(--text-mid); text-decoration: none;
+  transition: all 0.2s; white-space: nowrap; display: block;
+}
+.nav-links li a:hover, .nav-links li a.active {
+  background: var(--g100); color: var(--g700);
+}
+.nav-links li a.active { background: var(--g500); color: white; }
+
+/* ── PAGES ── */
+.page { display: none; min-height: 100vh; padding-top: 64px; }
+.page.active { display: block; }
+
+/* ── HOME ── */
+#home {
+  background: linear-gradient(160deg, #f0faf4 0%, #fafdf7 40%, #e8f8f0 100%);
+  position: relative; overflow: hidden;
+}
+.home-bg-circles {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.home-bg-circles span {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, var(--g200) 0%, transparent 70%);
+  opacity: 0.5; animation: float 8s ease-in-out infinite;
+}
+.home-bg-circles span:nth-child(1) { width: 500px; height: 500px; top: -100px; right: -100px; animation-delay: 0s; }
+.home-bg-circles span:nth-child(2) { width: 300px; height: 300px; bottom: 10%; left: -60px; animation-delay: 3s; }
+.home-bg-circles span:nth-child(3) { width: 200px; height: 200px; top: 50%; left: 40%; animation-delay: 5s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+.home-inner {
+  max-width: 900px; margin: 0 auto; padding: 6rem 2rem 4rem;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  position: relative; z-index: 1;
+}
+.home-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--g100); color: var(--g700); border: 1px solid var(--g200);
+  padding: 6px 16px; border-radius: 20px; font-size: 0.8rem;
+  font-weight: 600; letter-spacing: 0.04em; margin-bottom: 2rem;
+  animation: fadeDown 0.6s ease both;
+}
+.home-badge::before { content: '●'; font-size: 8px; color: var(--g400); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-20px);} to{opacity:1;transform:translateY(0);} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+.home-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  color: var(--g800); line-height: 1.15;
+  animation: fadeUp 0.7s 0.2s ease both;
+  margin-bottom: 1.2rem;
+}
+.home-title em { color: var(--g500); font-style: normal; }
+.home-sub {
+  font-size: 1.05rem; color: var(--text-muted); line-height: 1.7;
+  max-width: 600px; animation: fadeUp 0.7s 0.4s ease both; margin-bottom: 2.5rem;
+}
+.home-ctas {
+  display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp 0.7s 0.6s ease both; margin-bottom: 4rem;
+}
+.btn-primary {
+  padding: 12px 28px; background: var(--g500); color: white;
+  border: none; border-radius: 50px; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; transition: all 0.25s; font-family: 'Outfit', sans-serif;
+}
+.btn-primary:hover { background: var(--g600); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,153,96,0.3); }
+.btn-outline {
+  padding: 12px 28px; background: transparent; color: var(--g600);
+  border: 1.5px solid var(--g300); border-radius: 50px; font-size: 0.95rem;
+  font-weight: 600; cursor: pointer; transition: all 0.25s; font-family: 'Outfit', sans-serif;
+}
+.btn-outline:hover { background: var(--g50); transform: translateY(-2px); }
+
+.home-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  width: 100%; max-width: 600px; animation: fadeUp 0.7s 0.8s ease both;
+  margin-bottom: 4rem;
+}
+.stat-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.2rem; text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-val {
+  font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--g600);
+  display: block;
+}
+.stat-lbl { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+
+.team-strip {
+  display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  animation: fadeIn 1s 1s ease both;
+}
+.team-chip {
+  display: flex; align-items: center; gap: 8px;
+  background: white; border: 1px solid var(--border);
+  border-radius: 50px; padding: 6px 16px 6px 6px;
+  font-size: 0.85rem; font-weight: 500; color: var(--text-mid);
+  box-shadow: var(--shadow);
+}
+.team-chip .avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--g400); color: white; font-size: 0.7rem;
+  font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+
+/* ── SECTION COMMON ── */
+.section-wrap {
+  max-width: 960px; margin: 0 auto; padding: 5rem 2rem;
+}
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--g500); margin-bottom: 1rem;
+}
+.section-eyebrow::before {
+  content: ''; width: 24px; height: 2px; background: var(--g400); border-radius: 2px;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--g800); margin-bottom: 1rem; line-height: 1.2;
+}
+.section-lead {
+  font-size: 1.05rem; color: var(--text-muted); line-height: 1.8;
+  max-width: 700px; margin-bottom: 3rem;
+}
+
+/* ── INTRO ── */
+#introduction { background: white; }
+.intro-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  margin-top: 2rem;
+}
+.intro-text p {
+  font-size: 1rem; color: #3a5a45; line-height: 1.85; margin-bottom: 1.2rem;
+}
+.intro-visual {
+  background: var(--g50); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2rem; position: relative;
+}
+.circuit-icon {
+  width: 100%; aspect-ratio: 1; display: flex; align-items: center;
+  justify-content: center;
+}
+.feature-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem;
+}
+.tag {
+  padding: 5px 12px; border-radius: 20px; font-size: 0.78rem;
+  font-weight: 600; background: var(--g100); color: var(--g700);
+  border: 1px solid var(--g200);
+}
+
+/* ── RELATED WORK ── */
+#related-work { background: var(--g50); }
+.papers-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px; margin-top: 2rem;
+}
+.paper-card {
+  background: white; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.5rem; transition: all 0.3s; cursor: default;
+  position: relative; overflow: hidden;
+}
+.paper-card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+  background: var(--g400); border-radius: 2px 0 0 2px;
+}
+.paper-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--g300); }
+.paper-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; color: var(--g500); font-weight: 500; margin-bottom: 8px;
+}
+.paper-title {
+  font-size: 0.95rem; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; line-height: 1.5;
+}
+.paper-authors { font-size: 0.8rem; color: var(--text-muted); }
+.paper-journal {
+  font-size: 0.78rem; color: var(--g600); font-style: italic; margin-top: 8px;
+}
+
+/* ── OBJECTIVES ── */
+#objectives { background: white; }
+.obj-list {
+  display: flex; flex-direction: column; gap: 16px; margin-top: 2rem;
+}
+.obj-item {
+  display: flex; gap: 20px; align-items: flex-start;
+  background: var(--g50); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.4rem;
+  transition: all 0.3s; cursor: default;
+}
+.obj-item:hover { background: var(--g100); border-color: var(--g300); transform: translateX(6px); }
+.obj-num {
+  width: 40px; height: 40px; background: var(--g500); color: white;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+.obj-text h4 { font-size: 1rem; font-weight: 600; color: var(--g800); margin-bottom: 4px; }
+.obj-text p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ── OUTCOMES ── */
+#outcomes { background: var(--g50); }
+.outcomes-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px; margin-top: 2rem;
+}
+.outcome-card {
+  background: white; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.8rem; text-align: center; transition: all 0.3s;
+}
+.outcome-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--g400); }
+.outcome-icon {
+  width: 56px; height: 56px; border-radius: 16px; background: var(--g100);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem; font-size: 1.5rem;
+}
+.outcome-title { font-size: 1rem; font-weight: 600; color: var(--g800); margin-bottom: 6px; }
+.outcome-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ── RESULTS / SYSTEM ── */
+#results { background: white; }
+.block-diagram {
+  background: var(--g50); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2.5rem; margin: 2rem 0; overflow: auto;
+}
+.bdiag {
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  min-width: 320px;
+}
+.bd-row { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+.bd-box {
+  background: white; border: 1.5px solid var(--g400); border-radius: 10px;
+  padding: 8px 16px; font-size: 0.8rem; font-weight: 600; color: var(--g700);
+  text-align: center; min-width: 100px; transition: all 0.2s; cursor: default;
+  font-family: 'JetBrains Mono', monospace;
+}
+.bd-box:hover { background: var(--g100); border-color: var(--g600); transform: scale(1.04); }
+.bd-box.center { background: var(--g500); color: white; border-color: var(--g600); min-width: 140px; padding: 16px; font-size: 0.9rem; }
+.bd-box.center:hover { background: var(--g600); }
+.bd-arrow { color: var(--g400); font-size: 1.2rem; font-weight: 700; }
+.bd-arrow-v { color: var(--g400); font-size: 1.4rem; text-align: center; line-height: 1; }
+.bd-col { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.bd-main-row { display: flex; align-items: center; gap: 20px; margin: 8px 0; width: 100%; justify-content: center; }
+
+.specs-table {
+  width: 100%; border-collapse: collapse; margin-top: 2rem;
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.specs-table th {
+  background: var(--g500); color: white; padding: 12px 16px;
+  text-align: left; font-size: 0.85rem; font-weight: 600;
+}
+.specs-table td {
+  padding: 12px 16px; font-size: 0.88rem; border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.specs-table tr:nth-child(even) td { background: var(--g50); }
+.specs-table tr:hover td { background: var(--g100); }
+.specs-table td:first-child { font-weight: 600; color: var(--g700); }
+.cost-total td { background: var(--g100) !important; font-weight: 700; color: var(--g700); }
+
+/* ── FUTURE SCOPE ── */
+#future-scope { background: var(--g50); }
+.future-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px; margin-top: 2rem;
+}
+.future-card {
+  background: white; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.8rem; transition: all 0.3s; position: relative; overflow: hidden;
+}
+.future-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--g300), var(--g500));
+  transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+}
+.future-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.future-card:hover::after { transform: scaleX(1); }
+.future-num {
+  font-family: 'DM Serif Display', serif; font-size: 2.5rem;
+  color: var(--g100); position: absolute; top: 10px; right: 16px; line-height: 1;
+}
+.future-title { font-size: 1rem; font-weight: 700; color: var(--g800); margin-bottom: 8px; }
+.future-desc { font-size: 0.87rem; color: var(--text-muted); line-height: 1.65; }
+
+/* ── CONCLUSION ── */
+#conclusion { background: white; }
+.conclusion-box {
+  background: linear-gradient(135deg, var(--g600), var(--g800));
+  border-radius: var(--radius); padding: 3rem; color: white; margin-top: 2rem;
+  position: relative; overflow: hidden;
+}
+.conclusion-box::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.conclusion-box h3 {
+  font-family: 'DM Serif Display', serif; font-size: 1.6rem;
+  margin-bottom: 1rem; position: relative;
+}
+.conclusion-box p {
+  font-size: 0.98rem; line-height: 1.8; opacity: 0.9; position: relative;
+  margin-bottom: 1rem;
+}
+.conclusion-points {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin-top: 1.5rem;
+}
+.conclusion-point {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: rgba(255,255,255,0.08); border-radius: var(--radius-sm);
+  padding: 12px; font-size: 0.85rem; line-height: 1.5; opacity: 0.9;
+}
+.conclusion-point::before { content: '✓'; color: var(--g300); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+/* ── CONTACT ── */
+#contact { background: var(--g50); }
+.contact-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px; margin-top: 2rem;
+}
+.contact-card {
+  background: white; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 2rem; text-align: center; transition: all 0.3s;
+  box-shadow: var(--shadow);
+}
+.contact-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--g400); }
+.contact-avatar {
+  width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 1rem;
+  background: linear-gradient(135deg, var(--g400), var(--g600));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: white;
+}
+.contact-name { font-size: 1.1rem; font-weight: 700; color: var(--g800); margin-bottom: 4px; }
+.contact-role { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; }
+.contact-roll {
+  display: inline-block; background: var(--g100); color: var(--g700);
+  border-radius: 20px; padding: 4px 12px; font-size: 0.78rem;
+  font-weight: 600; margin-bottom: 1rem;
+}
+.contact-phone {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;
+  color: var(--g600); font-weight: 500;
+}
+.contact-email {
+  font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;
+  word-break: break-all;
+}
+
+.contact-inst {
+  background: linear-gradient(135deg, var(--g700), var(--g900));
+  border-radius: var(--radius); padding: 2rem; color: white; margin-top: 2rem;
+  display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;
+}
+.contact-inst h4 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 6px; }
+.contact-inst p { font-size: 0.88rem; opacity: 0.85; line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--g900); color: rgba(255,255,255,0.6);
+  text-align: center; padding: 1.5rem; font-size: 0.82rem;
+}
+footer span { color: var(--g300); }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(32px); transition: all 0.7s cubic-bezier(0.22,1,0.36,1); }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .intro-grid { grid-template-columns: 1fr; }
+  .conclusion-points { grid-template-columns: 1fr; }
+  .home-stats { grid-template-columns: 1fr 1fr 1fr; }
+  .nav-links li a { font-size: 0.72rem; padding: 5px 8px; }
+  .bd-main-row { flex-direction: column; }
+  .bd-col { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+}
+
+/* ── PROGRESS BAR ── */
+.progress-bar {
+  position: fixed; top: 64px; left: 0; width: 0%;
+  height: 3px; background: var(--g400); z-index: 999;
+  transition: width 0.1s;
+}
+
+/* ── ACTIVE PAGE TRANSITION ── */
+.page { animation: none; }
+.page.entering { animation: pageIn 0.4s ease both; }
+@keyframes pageIn { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:none;} }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+  <a class="nav-brand" onclick="navigate('home')">
+    <div class="pill">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+    </div>
+    MedRemind
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="navigate('home')" id="nav-home" class="active">Home</a></li>
+    <li><a href="#" onclick="navigate('introduction')" id="nav-introduction">Introduction</a></li>
+    <li><a href="#" onclick="navigate('related-work')" id="nav-related-work">Related Work</a></li>
+    <li><a href="#" onclick="navigate('objectives')" id="nav-objectives">Objectives</a></li>
+    <li><a href="#" onclick="navigate('outcomes')" id="nav-outcomes">Outcomes</a></li>
+    <li><a href="#" onclick="navigate('results')" id="nav-results">Results</a></li>
+    <li><a href="#" onclick="navigate('future-scope')" id="nav-future-scope">Future Scope</a></li>
+    <li><a href="#" onclick="navigate('conclusion')" id="nav-conclusion">Conclusion</a></li>
+    <li><a href="#" onclick="navigate('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div id="home" class="page active">
+  <div class="home-bg-circles">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="home-inner">
+    <div class="home-badge">B.E. Final Year Project · Group 23 · E&TC · 2025-26</div>
+    <h1 class="home-title">
+      Smart <em>Medicine Reminder</em><br>& Healthcare Assistance System
+    </h1>
+    <p class="home-sub">
+      An embedded IoT solution using ESP32 that automates medication schedules,
+      provides real-time dosage guidance, and delivers emergency SMS alerts
+      to caregivers — improving patient safety and independence.
+    </p>
+    <div class="home-ctas">
+      <button class="btn-primary" onclick="navigate('introduction')">Explore Project →</button>
+      <button class="btn-outline" onclick="navigate('results')">View System Design</button>
+    </div>
+    <div class="home-stats">
+      <div class="stat-card">
+        <span class="stat-val">ESP32</span>
+        <div class="stat-lbl">Core MCU</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val">₹2,750</span>
+        <div class="stat-lbl">Max cost</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val">5+</span>
+        <div class="stat-lbl">Use cases</div>
+      </div>
+    </div>
+    <div class="team-strip">
+      <div class="team-chip"><div class="avatar">AJ</div> Aditya Jadhav</div>
+      <div class="team-chip"><div class="avatar">SD</div> Sujal Deore</div>
+      <div class="team-chip"><div class="avatar">PT</div> Pranav Thorat</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ INTRODUCTION ══════════════ -->
+<div id="introduction" class="page">
+  <div class="section-wrap">
+    <div class="section-eyebrow reveal">Introduction</div>
+    <h2 class="section-title reveal reveal-d1">Why This System Matters</h2>
+    <p class="section-lead reveal reveal-d2">
+      With a rapidly aging global population and rising chronic disease burden, reliable medication management has become a critical healthcare need.
+    </p>
+    <div class="intro-grid">
+      <div class="intro-text reveal reveal-d1">
+        <p>The <strong>Smart Medicine Reminder and Healthcare Assistance System</strong> addresses one of the most persistent challenges in patient care — medication non-adherence. Studies show that missed or incorrect doses are responsible for a significant share of avoidable hospital readmissions.</p>
+        <p>Our system provides a comprehensive embedded solution that reminds patients about the correct dosage, timing, and method of consumption. It goes beyond simple alarms by integrating emergency alert functionality, notifying doctors and caregivers when urgent situations arise.</p>
+        <p>By combining a dual-core ESP32 microcontroller, DS3231 precision RTC, GSM-based SMS alerts, and a master-slave hospital network over RS-485, the project delivers a scalable, low-cost, and genuinely useful healthcare tool.</p>
+        <div class="feature-tags">
+          <span class="tag">Embedded Systems</span>
+          <span class="tag">IoT Healthcare</span>
+          <span class="tag">ESP32</span>
+          <span class="tag">RS-485 Network</span>
+          <span class="tag">GSM Alerts</span>
+          <span class="tag">DS3231 RTC</span>
+        </div>
+      </div>
+      <div class="intro-visual reveal reveal-d2">
+        <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <!-- Background circle -->
+          <circle cx="130" cy="130" r="120" fill="#d6f5e3" opacity="0.5"/>
+          <!-- Pill shape large -->
+          <rect x="60" y="90" width="140" height="80" rx="40" fill="#1a9960" opacity="0.15"/>
+          <rect x="60" y="90" width="70" height="80" rx="40 0 0 40" fill="#1a9960" opacity="0.3"/>
+          <!-- Cross symbol -->
+          <rect x="116" y="108" width="28" height="8" rx="4" fill="#1a9960"/>
+          <rect x="124" y="100" width="8" height="24" rx="4" fill="#1a9960"/>
+          <!-- Signal waves -->
+          <path d="M180 110 Q195 130 180 150" fill="none" stroke="#2eb87a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M190 100 Q212 130 190 160" fill="none" stroke="#2eb87a" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+          <path d="M200 90 Q228 130 200 170" fill="none" stroke="#2eb87a" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+          <!-- Small pills decorative -->
+          <ellipse cx="80" cy="55" rx="18" ry="8" fill="#6dd4a0" opacity="0.6" transform="rotate(-30 80 55)"/>
+          <ellipse cx="190" cy="60" rx="14" ry="6" fill="#2eb87a" opacity="0.5" transform="rotate(20 190 60)"/>
+          <ellipse cx="75" cy="205" rx="16" ry="7" fill="#1a9960" opacity="0.4" transform="rotate(15 75 205)"/>
+          <!-- Clock icon -->
+          <circle cx="185" cy="195" r="24" fill="white" stroke="#2eb87a" stroke-width="2"/>
+          <line x1="185" y1="195" x2="185" y2="181" stroke="#1a9960" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="185" y1="195" x2="195" y2="200" stroke="#1a9960" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div style="margin-top:1.2rem; text-align:center;">
+          <p style="font-size:0.85rem; color:var(--text-muted)">Domain: <strong style="color:var(--g700)">Embedded Systems + IoT Healthcare</strong></p>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px">R. H. Sapat COE, Nashik · 2025–26</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem statement box -->
+    <div style="margin-top:3rem; background:var(--g50); border:1px solid var(--border); border-left:4px solid var(--g500); border-radius:var(--radius); padding:2rem;" class="reveal">
+      <div class="section-eyebrow" style="margin-bottom:0.8rem">Problem Statement</div>
+      <p style="font-size:1rem; color:#3a5a45; line-height:1.8">
+        Managing medication schedules is especially challenging for elderly individuals, patients with chronic conditions, or those requiring multiple medications at different times. Traditional methods like pill organizers or alarms are inadequate — they lead to missed doses, incorrect usage, or overdose, all of which can have severe health consequences. The absence of an interactive, scalable system for medication management and emergency communication highlights the urgent need for this solution.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ RELATED WORK ══════════════ -->
+<div id="related-work" class="page">
+  <div class="section-wrap">
+    <div class="section-eyebrow reveal">Literature Survey</div>
+    <h2 class="section-title reveal reveal-d1">Related Work & References</h2>
+    <p class="section-lead reveal reveal-d2">
+      Our system builds on a growing body of research in IoT-based healthcare, smart dispensing, and embedded medication management. Here are the five key works that informed this project.
+    </p>
+    <div class="papers-grid">
+      <div class="paper-card reveal reveal-d1">
+        <div class="paper-year">2019 · JMIH Vol. 6(3)</div>
+        <div class="paper-title">A Smart Medicine Dispenser with Medicine Identification and Notification System</div>
+        <div class="paper-authors">Doe, J. A. & Smith, E. R.</div>
+        <div class="paper-journal">Journal of Medical Informatics and Healthcare · ISSN: 2319-7849</div>
+      </div>
+      <div class="paper-card reveal reveal-d2">
+        <div class="paper-year">2022 · IJET Vol. 10(5)</div>
+        <div class="paper-title">IoT-Based Smart Healthcare System with Emergency Alert Feature</div>
+        <div class="paper-authors">Kumar, A., Saini, N. & Kumar, R.</div>
+        <div class="paper-journal">International Journal of Engineering and Technology · ISSN: 2348-2984</div>
+      </div>
+      <div class="paper-card reveal reveal-d3">
+        <div class="paper-year">2021 · JRAH Vol. 12(3)</div>
+        <div class="paper-title">Automated Medication Reminder and Dispenser System for the Elderly</div>
+        <div class="paper-authors">Lee, A., Chen, K. & Lewis, S.</div>
+        <div class="paper-journal">Journal of Robotics and Automation in Healthcare · ISSN: 2349-5003</div>
+      </div>
+      <div class="paper-card reveal reveal-d1">
+        <div class="paper-year">2021 · IJHT Vol. 14(8)</div>
+        <div class="paper-title">Medicine Reminder and Healthcare Monitoring System Using IoT</div>
+        <div class="paper-authors">Sharma, D., Verma, R. & Kumar, S.</div>
+        <div class="paper-journal">International Journal of Healthcare Technology · ISSN: 2345-8890</div>
+      </div>
+      <div class="paper-card reveal reveal-d2">
+        <div class="paper-year">2018 · IJESH Vol. 9(4)</div>
+        <div class="paper-title">Smart Pill Box with Automatic Medicine Dispensing and Reminder System</div>
+        <div class="paper-authors">Gupta, R., Sharma, M. & Desai, A.</div>
+        <div class="paper-journal">International Journal of Embedded Systems and Healthcare · ISSN: 2349-7890</div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem; background:var(--g100); border-radius:var(--radius); padding:2rem;" class="reveal">
+      <h4 style="font-size:1rem;font-weight:700;color:var(--g800);margin-bottom:0.8rem">Research Gap Addressed by This Project</h4>
+      <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.75">Existing systems often lack scalability, connectivity, or real-world affordability. Our project introduces a <strong>master-slave RS-485 network architecture</strong> for ward-level hospital deployment — a gap not addressed by any of the reviewed papers — combined with hardware costs under ₹2,750 per slave unit, making it viable for both home and clinical settings in India.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ OBJECTIVES ══════════════ -->
+<div id="objectives" class="page">
+  <div class="section-wrap">
+    <div class="section-eyebrow reveal">Project Goals</div>
+    <h2 class="section-title reveal reveal-d1">Objectives</h2>
+    <p class="section-lead reveal reveal-d2">
+      Seven clearly defined objectives guide every design and implementation decision in this project.
+    </p>
+    <div class="obj-list">
+      <div class="obj-item reveal reveal-d1">
+        <div class="obj-num">01</div>
+        <div class="obj-text">
+          <h4>Timely Medication Reminders</h4>
+          <p>Provide accurate, scheduled alerts for medication intake using the DS3231 RTC module, ensuring adherence to prescribed schedules without fail.</p>
+        </div>
+      </div>
+      <div class="obj-item reveal reveal-d2">
+        <div class="obj-num">02</div>
+        <div class="obj-text">
+          <h4>Dosage Guidance</h4>
+          <p>Assist patients in understanding the proper dosage, timing, and method of taking medication through the 20×4 LCD display interface.</p>
+        </div>
+      </div>
+      <div class="obj-item reveal reveal-d1">
+        <div class="obj-num">03</div>
+        <div class="obj-text">
+          <h4>Real-Time Emergency Alerts</h4>
+          <p>Offer real-time SMS notifications to caregivers or healthcare providers in case of missed doses or emergency button activation via the GSM module.</p>
+        </div>
+      </div>
+      <div class="obj-item reveal reveal-d2">
+        <div class="obj-num">04</div>
+        <div class="obj-text">
+          <h4>Reduce Medication Errors</h4>
+          <p>Eliminate missed doses and incorrect consumption by automating the reminder and logging process, improving patient safety and reducing liability.</p>
+        </div>
+      </div>
+      <div class="obj-item reveal reveal-d1">
+        <div class="obj-num">05</div>
+        <div class="obj-text">
+          <h4>Enhance Patient Independence</h4>
+          <p>Minimize reliance on manual caregiver reminders, enabling elderly and chronically ill patients to manage their health more independently and confidently.</p>
+        </div>
+      </div>
+      <div class="obj-item reveal reveal-d2">
+        <div class="obj-num">06</div>
+        <div class="obj-text">
+          <h4>Improve Healthcare Outcomes</h4>
+          <p>Promote consistent medication adherence to achieve better long-term clinical outcomes, reduce hospital readmissions, and lower healthcare costs.</p>
+        </div>
+      </div>
+      <div class="obj-item reveal reveal-d1">
+        <div class="obj-num">07</div>
+        <div class="obj-text">
+          <h4>Scalable Technology Integration</h4>
+          <p>Build a modular, affordable system using the ESP32 and RS-485 master-slave architecture that can scale from a single home user to an entire hospital ward.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ OUTCOMES ══════════════ -->
+<div id="outcomes" class="page">
+  <div class="section-wrap">
+    <div class="section-eyebrow reveal">Expected Deliverables</div>
+    <h2 class="section-title reveal reveal-d1">Project Outcomes</h2>
+    <p class="section-lead reveal reveal-d2">
+      The Smart Medicine Reminder System is designed to deliver measurable, real-world outcomes across multiple stakeholder groups.
+    </p>
+    <div class="outcomes-grid">
+      <div class="outcome-card reveal reveal-d1">
+        <div class="outcome-icon">⏰</div>
+        <div class="outcome-title">Zero Missed Doses</div>
+        <div class="outcome-desc">Automated RTC-based scheduling ensures reminders fire at the exact prescribed time, every time, even during power interruptions.</div>
+      </div>
+      <div class="outcome-card reveal reveal-d2">
+        <div class="outcome-icon">📲</div>
+        <div class="outcome-title">Instant SMS Alerts</div>
+        <div class="outcome-desc">Caregivers receive automated SMS notifications within seconds of a missed dose or emergency button press via the GSM module.</div>
+      </div>
+      <div class="outcome-card reveal reveal-d3">
+        <div class="outcome-icon">🏥</div>
+        <div class="outcome-title">Ward-Scale Deployment</div>
+        <div class="outcome-desc">The RS-485 master-slave network allows one nurse station to monitor multiple patient bedside units simultaneously.</div>
+      </div>
+      <div class="outcome-card reveal reveal-d1">
+        <div class="outcome-icon">💡</div>
+        <div class="outcome-title">Patient Independence</div>
+        <div class="outcome-desc">Three dedicated buttons (Medicine Taken, Dose Guide, Help) enable self-directed interaction without caregiver assistance.</div>
+      </div>
+      <div class="outcome-card reveal reveal-d2">
+        <div class="outcome-icon">💰</div>
+        <div class="outcome-title">Low-Cost Hardware</div>
+        <div class="outcome-desc">Total hardware cost of ₹1,700–₹2,750 per unit makes this accessible for home users and rural clinics across India.</div>
+      </div>
+      <div class="outcome-card reveal reveal-d3">
+        <div class="outcome-icon">🔋</div>
+        <div class="outcome-title">Power Resilience</div>
+        <div class="outcome-desc">Optional Li-ion battery with TP4056 charging ensures operation continues during power cuts — critical for 24/7 patient care.</div>
+      </div>
+      <div class="outcome-card reveal reveal-d1">
+        <div class="outcome-icon">📋</div>
+        <div class="outcome-title">Compliance Logging</div>
+        <div class="outcome-desc">Master unit logs medicine compliance data for every patient, enabling doctors to review adherence history over time.</div>
+      </div>
+      <div class="outcome-card reveal reveal-d2">
+        <div class="outcome-icon">📱</div>
+        <div class="outcome-title">Easy Setup via App</div>
+        <div class="outcome-desc">Bluetooth companion app allows caregivers or patients to configure medication schedules without technical knowledge.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem; display:grid; grid-template-columns:repeat(3,1fr); gap:16px;" class="reveal">
+      <div class="stat-card"><span class="stat-val" style="font-size:2rem">3</span><div class="stat-lbl">User interaction buttons</div></div>
+      <div class="stat-card"><span class="stat-val" style="font-size:2rem">I²C</span><div class="stat-lbl">Communication protocol</div></div>
+      <div class="stat-card"><span class="stat-val" style="font-size:2rem">±2ppm</span><div class="stat-lbl">RTC accuracy (DS3231)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ RESULTS / SYSTEM DESIGN ══════════════ -->
+<div id="results" class="page">
+  <div class="section-wrap">
+    <div class="section-eyebrow reveal">System Design & Implementation</div>
+    <h2 class="section-title reveal reveal-d1">Architecture & Results</h2>
+    <p class="section-lead reveal reveal-d2">
+      The complete hardware architecture, block diagram, component specifications, and cost estimation for the Smart Medicine Reminder System.
+    </p>
+
+    <h3 style="font-size:1.1rem;font-weight:700;color:var(--g800);margin-bottom:0.5rem;" class="reveal">System Block Diagram</h3>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;" class="reveal">Hover over any block to highlight it. The ESP32 microcontroller sits at the center, orchestrating all inputs and outputs.</p>
+
+    <div class="block-diagram reveal">
+      <div class="bdiag">
+        <div class="bd-arrow-v">▼</div>
+        <div class="bd-box" style="margin:0 auto;">Power Supply<br><small style="font-size:0.65rem;opacity:0.7">230V AC → 5V DC</small></div>
+        <div class="bd-arrow-v">▼</div>
+        <div class="bd-main-row">
+          <div class="bd-col">
+            <div class="bd-box">User Interface<br><small style="font-size:0.65rem;opacity:0.7">3 Push Buttons</small></div>
+            <div class="bd-box">HC-05<br><small style="font-size:0.65rem;opacity:0.7">Bluetooth</small></div>
+            <div class="bd-box">DS3231<br><small style="font-size:0.65rem;opacity:0.7">RTC Module</small></div>
+          </div>
+          <div class="bd-arrow">→</div>
+          <div class="bd-box center">ESP32<br>Microcontroller<br><small style="font-size:0.65rem;opacity:0.8">240MHz · 4MB Flash</small></div>
+          <div class="bd-arrow">→</div>
+          <div class="bd-col">
+            <div class="bd-box">20×4 LCD<br><small style="font-size:0.65rem;opacity:0.7">I²C Display</small></div>
+            <div class="bd-box">Piezo Buzzer<br><small style="font-size:0.65rem;opacity:0.7">Audio Alert</small></div>
+            <div class="bd-box">GSM Module<br><small style="font-size:0.65rem;opacity:0.7">SMS Alerts</small></div>
+            <div class="bd-box">RS-485<br><small style="font-size:0.65rem;opacity:0.7">MAX485</small></div>
+          </div>
+        </div>
+        <div class="bd-arrow-v">▼</div>
+        <div class="bd-box" style="margin:0 auto;border-color:var(--g600);color:var(--g700);">🆘 Emergency Button</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.1rem;font-weight:700;color:var(--g800);margin-top:3rem;margin-bottom:1rem;" class="reveal">Hardware Specifications</h3>
+    <table class="specs-table reveal">
+      <tr><th>Component</th><th>Part / Model</th><th>Specification</th><th>Cost (INR)</th></tr>
+      <tr><td>Microcontroller</td><td>ESP32 Dual-core</td><td>240 MHz, 4 MB Flash, Wi-Fi + Bluetooth integrated</td><td>₹450–800</td></tr>
+      <tr><td>RTC Module</td><td>DS3231</td><td>±2 ppm accuracy, I²C protocol, battery backup</td><td>₹180–250</td></tr>
+      <tr><td>Display Unit</td><td>20×4 LCD (I²C)</td><td>Shows medicine schedule, timing, and instructions</td><td>₹300–500</td></tr>
+      <tr><td>Power Supply</td><td>5V Adapter + 7805</td><td>230V AC → 5V DC with filtering capacitors</td><td>₹200–400</td></tr>
+      <tr><td>Communication</td><td>RS-485 MAX485</td><td>Master-slave serial link over long distances</td><td>₹250–350</td></tr>
+      <tr><td>User Interface</td><td>Push Buttons ×3</td><td>Medicine Taken / Dose Guide / Help</td><td>₹50–80</td></tr>
+      <tr><td>Buzzer</td><td>Piezo Module</td><td>Audible alerts during medication reminders</td><td>₹20–40</td></tr>
+      <tr><td>Power Backup</td><td>Li-ion + TP4056</td><td>Short-duration backup during power loss</td><td>₹200–300</td></tr>
+      <tr class="cost-total"><td colspan="3"><strong>Total Estimated Cost per Unit</strong></td><td><strong>₹1,700–₹2,750</strong></td></tr>
+    </table>
+
+    <h3 style="font-size:1.1rem;font-weight:700;color:var(--g800);margin-top:3rem;margin-bottom:1rem;" class="reveal">How It Works — Step by Step</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;" class="reveal">
+      <div style="display:flex;gap:16px;align-items:flex-start;background:var(--g50);border:1px solid var(--border);border-radius:12px;padding:1.2rem;">
+        <div style="background:var(--g500);color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;font-family:'JetBrains Mono',monospace;">1</div>
+        <div><strong style="color:var(--g800)">Bluetooth Setup</strong><p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;line-height:1.6">User downloads companion app and enters medication name, dosage, and schedule. HC-05 Bluetooth transmits data to the ESP32.</p></div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;background:var(--g50);border:1px solid var(--border);border-radius:12px;padding:1.2rem;">
+        <div style="background:var(--g500);color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;font-family:'JetBrains Mono',monospace;">2</div>
+        <div><strong style="color:var(--g800)">Timekeeping</strong><p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;line-height:1.6">DS3231 RTC module keeps precise time (±2 ppm) with battery backup — ensuring reminders fire accurately even after power cuts.</p></div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;background:var(--g50);border:1px solid var(--border);border-radius:12px;padding:1.2rem;">
+        <div style="background:var(--g500);color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;font-family:'JetBrains Mono',monospace;">3</div>
+        <div><strong style="color:var(--g800)">Reminder Activation</strong><p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;line-height:1.6">At the scheduled time, LCD shows dosage instructions and the piezo buzzer activates. Patient presses "Medicine Taken" to acknowledge.</p></div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;background:var(--g50);border:1px solid var(--border);border-radius:12px;padding:1.2rem;">
+        <div style="background:var(--g500);color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;font-family:'JetBrains Mono',monospace;">4</div>
+        <div><strong style="color:var(--g800)">Missed Dose SMS Alert</strong><p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;line-height:1.6">If unacknowledged, GSM module automatically sends SMS to caregiver/doctor with patient name, medicine, and time details.</p></div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;background:var(--g50);border:1px solid var(--border);border-radius:12px;padding:1.2rem;">
+        <div style="background:var(--g600);color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;font-family:'JetBrains Mono',monospace;">🆘</div>
+        <div><strong style="color:var(--g800)">Emergency Alert</strong><p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;line-height:1.6">Patient presses emergency button → ESP32 immediately sends alert SMS to the doctor's registered number. No delay, no manual dialing.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ FUTURE SCOPE ══════════════ -->
+<div id="future-scope" class="page">
+  <div class="section-wrap">
+    <div class="section-eyebrow reveal">What's Next</div>
+    <h2 class="section-title reveal reveal-d1">Future Scope</h2>
+    <p class="section-lead reveal reveal-d2">
+      The current system establishes a solid embedded foundation. These are the planned enhancements that will transform it into a comprehensive healthcare platform.
+    </p>
+    <div class="future-grid">
+      <div class="future-card reveal reveal-d1">
+        <div class="future-num">01</div>
+        <div class="future-title">Cloud & IoT Dashboard</div>
+        <div class="future-desc">Integrate MQTT or HTTP to push compliance logs to a cloud dashboard (AWS IoT / Firebase), giving doctors remote access to patient medication history in real time.</div>
+      </div>
+      <div class="future-card reveal reveal-d2">
+        <div class="future-num">02</div>
+        <div class="future-title">AI-Powered Dosage Adjustment</div>
+        <div class="future-desc">Use machine learning on adherence patterns to flag potential overuse or missed dose trends and suggest dosage adjustments to the prescribing doctor.</div>
+      </div>
+      <div class="future-card reveal reveal-d3">
+        <div class="future-num">03</div>
+        <div class="future-title">Voice Assistant Integration</div>
+        <div class="future-desc">Add a voice module so the system speaks reminders aloud — critical for visually impaired patients or those who cannot read the LCD display.</div>
+      </div>
+      <div class="future-card reveal reveal-d1">
+        <div class="future-num">04</div>
+        <div class="future-title">Automated Pill Dispenser</div>
+        <div class="future-desc">Attach a motorized compartment mechanism that physically dispenses the correct pill at the correct time, eliminating manual selection errors entirely.</div>
+      </div>
+      <div class="future-card reveal reveal-d2">
+        <div class="future-num">05</div>
+        <div class="future-title">Vitals Monitoring Integration</div>
+        <div class="future-desc">Connect pulse oximeter and temperature sensors so the system can correlate medication timing with basic vitals data and flag anomalies automatically.</div>
+      </div>
+      <div class="future-card reveal reveal-d3">
+        <div class="future-num">06</div>
+        <div class="future-title">Hospital Management System API</div>
+        <div class="future-desc">Build REST API integrations with existing HMS platforms so medication schedules can be pushed directly from a doctor's prescription system with no manual entry.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CONCLUSION ══════════════ -->
+<div id="conclusion" class="page">
+  <div class="section-wrap">
+    <div class="section-eyebrow reveal">Summary</div>
+    <h2 class="section-title reveal reveal-d1">Conclusion</h2>
+    <p class="section-lead reveal reveal-d2">
+      The Smart Medicine Reminder and Healthcare Assistance System is a proactive, scalable, and affordable embedded solution to one of healthcare's most persistent problems.
+    </p>
+    <div class="conclusion-box reveal">
+      <h3>A Meaningful Step Toward Preventive Healthcare</h3>
+      <p>By automating the reminder process and offering timely, multi-modal alerts — visual (LCD), audio (buzzer), and remote (SMS) — the system ensures that individuals, especially the elderly or chronically ill, follow their prescribed medication schedules accurately. The project emphasizes simplicity, reliability, and user-friendliness while eliminating dependency on manual tracking.</p>
+      <p>The master-slave RS-485 architecture makes this system uniquely scalable — from a single bedside unit in a rural home to a fully networked ward in a hospital — all at a hardware cost that is genuinely accessible to the Indian healthcare context.</p>
+      <div class="conclusion-points">
+        <div class="conclusion-point">Automates medication reminders with precision RTC timing</div>
+        <div class="conclusion-point">Delivers emergency SMS alerts within seconds</div>
+        <div class="conclusion-point">Scales from home to hospital ward via RS-485 network</div>
+        <div class="conclusion-point">Under ₹2,750 per unit — affordable for rural deployment</div>
+        <div class="conclusion-point">Reduces caregiver burden and human error</div>
+        <div class="conclusion-point">Open to future AI, cloud, and dispenser enhancements</div>
+      </div>
+    </div>
+    <div style="margin-top:2rem; background:var(--g50); border:1px solid var(--border); border-radius:var(--radius); padding:2rem;" class="reveal">
+      <p style="font-size:1rem; color:var(--text-mid); line-height:1.8; font-style:italic;">"This project contributes significantly to reducing missed doses and promoting health awareness. The integration of real-time display and an intuitive user panel further boosts accessibility. Overall, this system presents a valuable step toward personalized and preventive healthcare technology."</p>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.8rem">— Project Synopsis, Phase 1 Presentation, R. H. Sapat COE Nashik, 2025–26</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<div id="contact" class="page">
+  <div class="section-wrap">
+    <div class="section-eyebrow reveal">Get in Touch</div>
+    <h2 class="section-title reveal reveal-d1">Contact Details</h2>
+    <p class="section-lead reveal reveal-d2">
+      Reach out to any of the project team members for queries, collaboration, or feedback.
+    </p>
+    <div class="contact-grid">
+      <div class="contact-card reveal reveal-d1">
+        <div class="contact-avatar">A</div>
+        <div class="contact-name">Aditya Shantaram Jadhav</div>
+        <div class="contact-role">Team Member · Frontend & Integration</div>
+        <div class="contact-roll">Roll No. 21</div>
+        <div class="contact-phone">📞 9921064300</div>
+        <div class="contact-email">aditya.jadhav.181103@gmail.com</div>
+      </div>
+      <div class="contact-card reveal reveal-d2">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,var(--g500),var(--g700))">S</div>
+        <div class="contact-name">Sujal Mahendra Deore</div>
+        <div class="contact-role">Team Member · Hardware & Firmware</div>
+        <div class="contact-roll">Roll No. 70</div>
+        <div class="contact-phone">📞 8530530611</div>
+        <div class="contact-email">sujaldeore123@gmail.com</div>
+      </div>
+      <div class="contact-card reveal reveal-d3">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,var(--g300),var(--g500))">P</div>
+        <div class="contact-name">Pranav Dipak Thorat</div>
+        <div class="contact-role">Team Member · Embedded Systems</div>
+        <div class="contact-roll">Roll No. 71</div>
+        <div class="contact-phone">📞 7666850435</div>
+        <div class="contact-email">21_pranav.thorat@ges-coengg.org</div>
+      </div>
+    </div>
+
+    <div class="contact-inst reveal" style="margin-top:2rem;">
+      <div style="font-size:2.5rem">🏛️</div>
+      <div>
+        <h4>Gokhale Education Society's<br>R. H. Sapat College of Engineering, Management Studies and Research</h4>
+        <p>Nashik-5, Maharashtra, India<br>
+        Department of Electronics & Telecommunication Engineering<br>
+        Group No.: 23 · Domain: Embedded · Academic Year: 2025–26<br>
+        Guide: <strong>Mr. P. D. Lokhande</strong> &nbsp;|&nbsp; H.O.D.: <strong>Dr. S. P. Agnihotri</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Smart Medicine Reminder & Healthcare Assistance System &nbsp;·&nbsp; Group 23 &nbsp;·&nbsp; <span>R. H. Sapat COE Nashik</span> &nbsp;·&nbsp; 2025–26</p>
+</footer>
+
+<script>
+const pages = ['home','introduction','related-work','objectives','outcomes','results','future-scope','conclusion','contact'];
+
+function navigate(id) {
+  pages.forEach(p => {
+    document.getElementById(p).classList.remove('active','entering');
+    const nav = document.getElementById('nav-'+p);
+    if(nav) nav.classList.remove('active');
+  });
+  const page = document.getElementById(id);
+  page.classList.add('active');
+  setTimeout(() => page.classList.add('entering'), 10);
+  const nav = document.getElementById('nav-'+id);
+  if(nav) nav.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(revealAll, 200);
+  return false;
+}
+
+function revealAll() {
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight + 80) {
+      setTimeout(() => el.classList.add('visible'), i * 40);
+    }
+  });
+}
+
+window.addEventListener('scroll', () => {
+  const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progressBar').style.width = Math.min(scrolled, 100) + '%';
+  revealAll();
+});
+
+// Initial reveal
+setTimeout(revealAll, 400);
+</script>
+</body>
+</html>
